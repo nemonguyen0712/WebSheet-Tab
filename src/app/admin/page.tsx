@@ -4,6 +4,8 @@ import { notFound, redirect } from "next/navigation";
 import { ConfirmButton } from "@/components/ConfirmButton";
 import { AccountGrantSection } from "./AccountGrantSection";
 import { MoneySection } from "./MoneySection";
+import { PackMoneySection } from "./PackMoneySection";
+import { PackOrdersSection } from "./PackOrdersSection";
 import { PauseSection } from "./PauseSection";
 import { StatusBadge } from "@/components/StatusBadge";
 import { SyncDriveButton } from "@/components/SyncDriveButton";
@@ -156,13 +158,15 @@ export default async function AdminPage({
     ngay?: string;
     msg?: string;
     tamdung?: string;
+    pack?: string;
+    thangpack?: string;
   }>;
 }) {
   const viewer = await requireAdmin();
   if (!supabaseConfigured()) {
     return <main className="mx-auto max-w-5xl px-4 py-8 text-muted">Chưa cấu hình Supabase.</main>;
   }
-  const { q = "", matkhau, thumuc, so, thang, tien, captk, tk, ngay, msg, tamdung } = await searchParams;
+  const { q = "", matkhau, thumuc, so, thang, tien, captk, tk, ngay, msg, tamdung, pack, thangpack } = await searchParams;
   const admin = createAdminClient();
   const now = new Date();
   const monthStart = new Date(now.getFullYear(), now.getMonth(), 1).toISOString();
@@ -228,6 +232,9 @@ export default async function AdminPage({
       </div>
 
       <MoneySection month={thang} message={tien} />
+
+      <PackOrdersSection message={pack} />
+      <PackMoneySection month={thangpack} />
 
       <AccountGrantSection status={captk} tk={tk} days={ngay} msg={msg} viewerId={viewer.id} />
 

@@ -6,6 +6,10 @@ export async function AccountNav() {
   const button = "inline-flex h-9 shrink-0 items-center rounded-lg px-2.5 text-[13px] font-medium sm:px-3 sm:text-sm";
   return (
     <nav className="flex shrink-0 items-center gap-1 sm:gap-1.5">
+      {/* No room on phones: they find packs on the home page and in the footer. */}
+      <Link href="/pack" className={`${button.replace("inline-flex", "hidden sm:inline-flex")} text-muted hover:text-fg`} title="Pack tiếng fuzz">
+        Pack
+      </Link>
       {viewer?.isAdmin && (
         <Link href="/admin" className={`${button} text-muted hover:text-fg`}>
           Quản trị

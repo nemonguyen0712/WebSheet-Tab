@@ -85,6 +85,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <a href={support.url} target="_blank" rel="noreferrer" className="font-medium text-[#e9d2a8] underline underline-offset-4">
               Hỗ trợ: nhắn Zalo {support.display}
             </a>
+            <Link href="/pack" className="font-medium text-[#e9d2a8] underline underline-offset-4">
+              Pack tiếng fuzz
+            </Link>
             <a href="#ung-ho" className="font-medium text-[#e9d2a8] underline underline-offset-4">
               Ủng hộ Oliu
             </a>

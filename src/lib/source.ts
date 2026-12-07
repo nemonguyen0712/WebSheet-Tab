@@ -453,3 +453,25 @@ export function getLinkUrl(file: TabFile): Promise<string | null> {
     }
   });
 }
+
+// ---------- Sound packs (lib/packs.ts) ----------
+
+export interface DriveItem {
+  id: string;
+  name: string;
+  mimeType: string;
+  isFolder: boolean;
+  size: number | null;
+}
+
+/** A folder's direct children. `fresh` skips the 5-minute memory cache (for /admin, which should see changes at once). */
+export async function listFolderItems(folderId: string, fresh = false): Promise<DriveItem[]> {
+  const entries = fresh ? await loadChildren(folderId) : await driveChildren(folderId);
+  if (fresh) memo.set(`children:${folderId}`, { expires: Date.now() + REVALIDATE_SECONDS * 1000, value: Promise.resolve(entries) });
+  return entries.map(({ id, name, mimeType, isFolder, size }) => ({ id, name, mimeType, isFolder, size }));
+}
+
+/** A Drive file's raw contents as a streaming response (big audio files never sit in memory). */
+export function driveDownload(fileId: string): Promise<Response> {
+  return driveFetch(`${DRIVE_API}/files/${encodeURIComponent(fileId)}?alt=media&supportsAllDrives=true`);
+}

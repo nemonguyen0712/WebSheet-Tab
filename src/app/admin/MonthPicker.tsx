@@ -2,8 +2,18 @@
 
 import { useRouter } from "next/navigation";
 
-/** Months to choose from ("2026-11"), newest first; picking one reloads Quản lý tiền for it. */
-export function MonthPicker({ months, value }: { months: string[]; value: string }) {
+/** Months to choose from ("2026-11"), newest first; picking one reloads the money section (`param`, `hash`) for it. */
+export function MonthPicker({
+  months,
+  value,
+  param = "thang",
+  hash = "tien",
+}: {
+  months: string[];
+  value: string;
+  param?: string;
+  hash?: string;
+}) {
   const router = useRouter();
   const years = [...new Set(months.map((m) => m.slice(0, 4)))];
   return (
@@ -11,7 +21,7 @@ export function MonthPicker({ months, value }: { months: string[]; value: string
       <span className="text-muted">Xem tháng</span>
       <select
         value={value}
-        onChange={(e) => router.push(`/admin?thang=${e.target.value}#tien`, { scroll: false })}
+        onChange={(e) => router.push(`/admin?${param}=${e.target.value}#${hash}`, { scroll: false })}
         className="h-9 rounded-lg border border-border bg-bg px-2 text-sm"
       >
         {years.map((y) => (

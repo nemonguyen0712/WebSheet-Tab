@@ -50,6 +50,16 @@ export default async function Home() {
               return <CategoryCard key={c.slug} category={c} href={locked ?? `/${c.slug}`} locked={Boolean(locked)} />;
             })}
           </div>
+          <Link
+            href="/pack"
+            className="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-border bg-surface/95 px-5 py-4 backdrop-blur-sm transition hover:border-accent"
+          >
+            <span>
+              <span className="block font-semibold text-deep">Pack tiếng fuzz</span>
+              <span className="block text-sm text-muted">Preset cho từng loại fuzz, mua lẻ từng pack, không cần tài khoản.</span>
+            </span>
+            <span className="shrink-0 text-accent">→</span>
+          </Link>
           {loose.length > 0 && (
             <section className="mt-8">
               <h2 className="rounded-md bg-surface/90 px-3 py-2 text-xl font-bold text-deep backdrop-blur-sm">Bài khác</h2>
