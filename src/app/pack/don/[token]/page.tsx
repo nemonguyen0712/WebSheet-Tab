@@ -6,6 +6,7 @@ import { PauseNotice } from "@/components/PauseNotice";
 import { formatPhone } from "@/lib/account";
 import {
   type PackFile,
+  canZip,
   formatSize,
   getPackOrderByToken,
   packFiles,
@@ -133,7 +134,17 @@ export default async function PackOrderPage({ params }: { params: Promise<{ toke
             {files === null ? (
               <p className="mt-3 text-center text-sm text-muted">Chưa đọc được danh sách file, bạn tải lại trang sau ít phút hoặc nhắn Zalo cho mình.</p>
             ) : (
-              <ul className="mt-4 divide-y divide-border rounded-xl border border-border text-sm">
+              <>
+                {canZip(files) && (
+                  <a
+                    href={`/api/pack/${order.token}/zip`}
+                    download
+                    className="mx-auto mt-4 flex h-11 w-fit items-center rounded-xl bg-accent px-5 font-medium text-accent-fg hover:opacity-90"
+                  >
+                    Tải tất cả ({files.length} file, .zip)
+                  </a>
+                )}
+                <ul className="mt-4 divide-y divide-border rounded-xl border border-border text-sm">
                 {files.map((f) => (
                   <li key={f.id} className="flex items-center justify-between gap-3 px-3 py-2">
                     <span className="min-w-0">
@@ -152,7 +163,8 @@ export default async function PackOrderPage({ params }: { params: Promise<{ toke
                     </a>
                   </li>
                 ))}
-              </ul>
+                </ul>
+              </>
             )}
             <p className="mt-3 text-center text-xs text-muted">Pack chỉ dành cho bạn, vui lòng không chia sẻ link này.</p>
           </div>

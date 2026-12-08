@@ -164,3 +164,19 @@ export function formatSize(bytes: number | null) {
   if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
   return `${(bytes / 1024 / 1024).toLocaleString("vi-VN", { maximumFractionDigits: 1 })} MB`;
 }
+
+/**
+ * "Tải tất cả (.zip)" is offered for packs up to this size: the zip is built in the Worker's memory, one Drive
+ * request per file (the free plan allows 50 requests per visit).
+ */
+const ZIP_MAX_FILES = 40;
+const ZIP_MAX_BYTES = 10 * 1024 * 1024;
+
+export function canZip(files: PackFile[]) {
+  return files.length > 1 && files.length <= ZIP_MAX_FILES && files.reduce((s, f) => s + (f.size ?? ZIP_MAX_BYTES), 0) <= ZIP_MAX_BYTES;
+}
+
+/** "GP-200" → "Oliu - GP-200.zip" (no characters that trip up file systems). */
+export function zipName(packName: string) {
+  return `Oliu - ${packName.replace(/[\/:*?"<>|]+/g, " ").trim() || "pack"}.zip`;
+}
