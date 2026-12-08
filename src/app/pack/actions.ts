@@ -36,14 +36,10 @@ export async function buyPack(formData: FormData) {
 
   const viewer = await getViewer();
   const token = newPackToken();
-  const { error } = await admin.from("pack_orders").insert({
-    token,
-    pack_id: pack.id,
-    pack_name: pack.name,
-    phone,
-    user_id: viewer?.id ?? null,
-    amount: pack.price,
-  });
+  const row = { token, pack_id: pack.id, pack_name: pack.name, phone, user_id: viewer?.id ?? null, amount: pack.price };
+  let { error } = await admin.from("pack_orders").insert(row);
+  // The account is only a convenience (their orders listed on /pack): if it can't be linked, sell anyway.
+  if (error?.code === "23503") ({ error } = await admin.from("pack_orders").insert({ ...row, user_id: null }));
   if (error) {
     console.error("buyPack", error);
     redirect(`${back}?loi=luu`);
