@@ -16,6 +16,7 @@ import { ORDER_TTL_MINUTES } from "@/lib/payments";
 import { formatDateTime, formatVnd } from "@/lib/plans";
 import { serviceAccountEmail } from "@/lib/source";
 import { createAdminClient } from "@/lib/supabase/server";
+import { PackCover } from "@/app/pack/PackCover";
 import { PackSendForm } from "./PackSendForm";
 import {
   cancelPackOrder,
@@ -113,7 +114,8 @@ export async function PackOrdersSection({ message }: { message?: string }) {
         </form>
         {saEmail && (
           <p className="mt-1 text-xs text-muted">
-            Chia sẻ thư mục (Người xem) cho <code className="select-all">{saEmail}</code>.
+            Chia sẻ thư mục (Người xem) cho <code className="select-all">{saEmail}</code>. Ảnh bìa: bỏ 1 ảnh (jpg/png/webp) vào
+            thư mục của pack (nhiều ảnh thì đặt tên ảnh có chữ “cover” hoặc “bia”); ảnh này không nằm trong file khách tải.
           </p>
         )}
         {driveError && <p className="mt-2 rounded-lg bg-[#fbe7e4] px-3 py-2 text-[#8a2d22]">{driveError}</p>}
@@ -122,8 +124,9 @@ export async function PackOrdersSection({ message }: { message?: string }) {
         {packs.length > 0 && (
           <div className="mt-3 space-y-2">
             {packs.map((p) => (
-              <form key={p.id} action={savePack} className="grid items-center gap-2 rounded-lg bg-surface-2 p-2 sm:grid-cols-[12rem_7rem_1fr_auto_auto]">
+              <form key={p.id} action={savePack} className="grid items-center gap-2 rounded-lg bg-surface-2 p-2 sm:grid-cols-[4rem_11rem_7rem_1fr_auto_auto]">
                 <input type="hidden" name="folder_id" value={p.id} />
+                <PackCover pack={p} className="hidden w-16 rounded-md sm:flex [&>span]:hidden" />
                 <a
                   href={`https://drive.google.com/drive/folders/${p.id}`}
                   target="_blank"

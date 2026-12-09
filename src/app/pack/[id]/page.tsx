@@ -8,6 +8,7 @@ import { getPaymentPause } from "@/lib/payment-pause";
 import { formatVnd } from "@/lib/plans";
 import { getViewer } from "@/lib/viewer";
 import { buyPack } from "../actions";
+import { PackCover } from "../PackCover";
 
 export const metadata: Metadata = { title: "Mua pack tiếng" };
 
@@ -36,6 +37,7 @@ export default async function PackPage({
       </Link>
       <div className="mt-3 grid gap-6 md:grid-cols-[1fr_20rem]">
         <section className="h-fit rounded-2xl bg-surface/95 p-5 backdrop-blur-sm">
+          <PackCover pack={pack} className="mb-4 rounded-xl" />
           <h1 className="text-2xl font-bold tracking-tight text-deep">{pack.name}</h1>
           <p className="mt-1 text-xl font-bold">{formatVnd(pack.price ?? 0)}</p>
           {pack.description && <p className="mt-3 whitespace-pre-line text-muted">{pack.description}</p>}

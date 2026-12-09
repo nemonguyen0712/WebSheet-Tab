@@ -6,6 +6,7 @@ import { getPaymentPause } from "@/lib/payment-pause";
 import { formatDateTime, formatVnd } from "@/lib/plans";
 import { createAdminClient } from "@/lib/supabase/server";
 import { getViewer } from "@/lib/viewer";
+import { PackCover } from "./PackCover";
 import { PackStatus } from "./PackStatus";
 
 export const metadata: Metadata = { title: "Pack tiếng fuzz" };
@@ -43,13 +44,16 @@ export default async function PacksPage() {
             <Link
               key={p.id}
               href={`/pack/${p.id}`}
-              className="group flex flex-col rounded-2xl border border-border bg-surface p-5 transition hover:border-accent"
+              className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface transition hover:border-accent"
             >
-              <h2 className="text-lg font-semibold group-hover:text-accent">{p.name}</h2>
-              {p.description && <p className="mt-1 line-clamp-3 text-sm text-muted">{p.description}</p>}
-              <div className="mt-auto flex items-center justify-between pt-4">
-                <span className="text-lg font-bold">{formatVnd(p.price ?? 0)}</span>
-                <span className="rounded-lg bg-accent px-3 py-1.5 text-sm font-medium text-accent-fg">Xem & mua</span>
+              <PackCover pack={p} className="transition duration-300 group-hover:scale-[1.03]" />
+              <div className="flex flex-1 flex-col p-5">
+                <h2 className="text-lg font-semibold group-hover:text-accent">{p.name}</h2>
+                {p.description && <p className="mt-1 line-clamp-3 text-sm text-muted">{p.description}</p>}
+                <div className="mt-auto flex items-center justify-between pt-4">
+                  <span className="text-lg font-bold">{formatVnd(p.price ?? 0)}</span>
+                  <span className="rounded-lg bg-accent px-3 py-1.5 text-sm font-medium text-accent-fg">Xem & mua</span>
+                </div>
               </div>
             </Link>
           ))}

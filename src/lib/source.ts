@@ -462,13 +462,14 @@ export interface DriveItem {
   mimeType: string;
   isFolder: boolean;
   size: number | null;
+  modifiedTime: string | null;
 }
 
 /** A folder's direct children. `fresh` skips the 5-minute memory cache (for /admin, which should see changes at once). */
 export async function listFolderItems(folderId: string, fresh = false): Promise<DriveItem[]> {
   const entries = fresh ? await loadChildren(folderId) : await driveChildren(folderId);
   if (fresh) memo.set(`children:${folderId}`, { expires: Date.now() + REVALIDATE_SECONDS * 1000, value: Promise.resolve(entries) });
-  return entries.map(({ id, name, mimeType, isFolder, size }) => ({ id, name, mimeType, isFolder, size }));
+  return entries.map(({ id, name, mimeType, isFolder, size, modifiedTime }) => ({ id, name, mimeType, isFolder, size, modifiedTime }));
 }
 
 /** A Drive file's raw contents as a streaming response (big audio files never sit in memory). */

@@ -18,6 +18,8 @@ export interface Pack {
   price: number | null;
   description: string;
   active: boolean;
+  /** The cover picture (an image at the top of the pack folder): its URL on this site, or null for none. */
+  cover: string | null;
 }
 
 export interface PackFile {
@@ -84,19 +86,39 @@ export async function listPacks(fresh = false): Promise<{ packs: Pack[]; error: 
   }
   const { data, error } = await createAdminClient().from("sound_packs").select("folder_id, price, description, active");
   const rows = new Map((data ?? []).map((r) => [r.folder_id as string, r]));
+  // Each pack folder is read for its cover picture (cached like every Drive listing); one at a time, as Workers
+  // limits simultaneous connections.
+  const covers = new Map<string, DriveItem | null>();
+  for (const f of folders) covers.set(f.id, await listFolderItems(f.id, fresh).then(pickCover, () => null));
   const packs = folders
     .map((f) => {
       const row = rows.get(f.id);
+      const cover = covers.get(f.id);
       return {
         id: f.id,
         name: f.name.trim(),
         price: (row?.price as number | null) ?? null,
         description: (row?.description as string) ?? "",
         active: Boolean(row?.active),
+        cover: cover ? `/api/pack-cover/${f.id}?v=${encodeURIComponent(`${cover.id}.${cover.modifiedTime ?? ""}`)}` : null,
       };
     })
     .sort((a, b) => a.name.localeCompare(b.name, "vi", { numeric: true }));
   return { packs, error: null, tableMissing: root.tableMissing || Boolean(error) };
+}
+
+const IMAGE_EXT = /\.(jpe?g|png|webp|gif|avif)$/i;
+const COVER_NAME = /cover|bia|bìa|anh|ảnh|thumb|avatar/i;
+
+/**
+ * A pack's cover: a picture at the top of its folder (one named "cover", "bìa", "ảnh"… if there are several).
+ * It isn't part of what the buyer downloads.
+ */
+export function pickCover(items: DriveItem[]): DriveItem | null {
+  const images = items.filter((e) => !e.isFolder && (e.mimeType.startsWith("image/") || IMAGE_EXT.test(e.name)));
+  if (!images.length) return null;
+  images.sort((a, b) => a.name.localeCompare(b.name, "vi", { numeric: true }));
+  return images.find((e) => COVER_NAME.test(e.name.normalize("NFC"))) ?? images[0];
 }
 
 /** On sale: priced and switched on. */
@@ -113,7 +135,10 @@ export async function getPack(id: string, fresh = false): Promise<Pack | null> {
 export async function packFiles(folderId: string, fresh = false): Promise<PackFile[]> {
   const out: PackFile[] = [];
   async function walk(id: string, path: string[]) {
-    for (const e of await listFolderItems(id, fresh)) {
+    const items = await listFolderItems(id, fresh);
+    const cover = path.length === 0 ? pickCover(items) : null;
+    for (const e of items) {
+      if (e.id === cover?.id) continue;
       if (e.isFolder) {
         if (path.length < MAX_DEPTH) await walk(e.id, [...path, e.name]);
       } else if (!e.mimeType.startsWith("application/vnd.google-apps.")) {
