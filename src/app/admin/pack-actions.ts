@@ -87,6 +87,38 @@ export async function sendPack(formData: FormData) {
   done("dagui");
 }
 
+/**
+ * The usual way: the money is seen in the bank app, and one click records it and sends the pack (normally the one
+ * ordered, or another the admin picked), so the buyer can download it at once.
+ */
+export async function confirmAndSendPack(formData: FormData) {
+  await requireAdmin();
+  const pack = await getPack(String(formData.get("pack") ?? ""), true);
+  if (!pack) done("khongthaypack");
+  const now = new Date().toISOString();
+  await setStatus(Number(formData.get("order")), "pending", {
+    status: "sent",
+    paid_at: now,
+    sent_pack_id: pack.id,
+    sent_pack_name: pack.name,
+    sent_at: now,
+  });
+  done("guinhan");
+}
+
+/** Confirmed and sent by mistake (no money came): back to "Chưa nhận tiền", the download taken back. */
+export async function undoPackOrder(formData: FormData) {
+  await requireAdmin();
+  await setStatus(Number(formData.get("order")), "sent", {
+    status: "pending",
+    paid_at: null,
+    sent_pack_id: null,
+    sent_pack_name: null,
+    sent_at: null,
+  });
+  done("hoantac");
+}
+
 /** Takes the download back (sent by mistake, or the wrong pack): the order is paid again, ready to resend. */
 export async function undoPackSent(formData: FormData) {
   await requireAdmin();

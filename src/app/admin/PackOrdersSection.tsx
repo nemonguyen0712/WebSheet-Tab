@@ -20,10 +20,11 @@ import { PackCover } from "@/app/pack/PackCover";
 import { PackSendForm } from "./PackSendForm";
 import {
   cancelPackOrder,
-  confirmPackPaid,
+  confirmAndSendPack,
   savePack,
   savePacksRoot,
   sendPack,
+  undoPackOrder,
   undoPackPaid,
   undoPackSent,
 } from "./pack-actions";
@@ -35,8 +36,8 @@ const MESSAGES: Record<string, string> = {
   luu: "Đã lưu pack.",
   gia: "Giá không đúng: nhập như 50000, 50.000 hoặc 50k.",
   chuagia: "Đặt giá trước khi mở bán pack.",
-  danhan: "Đã xác nhận nhận tiền. Kiểm tra pack rồi bấm “Gửi pack cho khách”.",
-  hoantac: "Đã hoàn tác: đơn trở lại “Chưa nhận tiền”.",
+  guinhan: "Đã ghi nhận tiền và gửi pack: khách tải được ngay trên trang đơn của họ.",
+  hoantac: "Đã hoàn tác: đơn trở lại “Chưa nhận tiền”, khách không tải được nữa.",
   dagui: "Đã gửi pack: khách tải được ngay trên trang đơn của họ.",
   thuhoi: "Đã thu hồi pack: khách không tải được nữa, đơn trở lại “Đã nhận tiền”.",
   huy: "Đã hủy đơn.",
@@ -58,14 +59,14 @@ export async function PackOrdersSection({ message }: { message?: string }) {
   const rows = (orders.data ?? []) as PackOrder[];
   const missing = tableMissing || Boolean(orders.error);
 
-  // Only when an order waits to be sent: each pack's files, to check before sending.
+  // Only when an order waits for its money or its pack: each pack's files, to check before sending.
   const paid = rows.filter((o) => o.status === "paid");
-  const options = paid.length
+  const options = rows.some((o) => o.status === "pending" || o.status === "paid")
     ? await Promise.all(
         packs.map(async (p) => ({
           id: p.id,
           name: p.name,
-          files: (await packFiles(p.id, true).catch(() => [])).map((f) => ({
+          files: (await packFiles(p.id).catch(() => [])).map((f) => ({
             id: f.id,
             label: [...f.path, f.name].join(" / "),
             size: formatSize(f.size),
@@ -88,8 +89,8 @@ export async function PackOrdersSection({ message }: { message?: string }) {
       </div>
       <p className="mt-1 text-sm text-muted">
         Khách không cần tài khoản: nội dung chuyển khoản là <b>PACK + mã đơn + số điện thoại</b> (vd. PACK12 0901234567). Thấy khoản
-        đúng số tiền, đúng nội dung trong app ngân hàng thì bấm “Xác nhận đã nhận tiền”, rồi kiểm tra đúng pack và bấm “Gửi pack cho
-        khách”: khách tải ngay trên trang đơn (trang tự cập nhật). Muốn gửi link qua Zalo thì copy link đơn. QR hết hạn sau{" "}
+        đúng số tiền, đúng nội dung trong app ngân hàng thì bấm “Đã nhận tiền · Gửi pack”: tiền được ghi nhận và khách tải pack ngay trên
+        trang đơn (trang tự cập nhật). Pack khách đặt được chọn sẵn; bấm “Xem file” để kiểm tra trước nếu cần. Muốn gửi link qua Zalo thì copy link đơn. QR hết hạn sau{" "}
         {ORDER_TTL_MINUTES} phút nhưng đơn vẫn xác nhận được trong 24 giờ.
       </p>
 
@@ -184,22 +185,23 @@ export async function PackOrdersSection({ message }: { message?: string }) {
                     </td>
                     <td className="py-2 text-right">
                       {o.status === "pending" ? (
-                        <div className="inline-flex flex-col items-end gap-1.5">
+                        <div className="inline-flex w-72 flex-col items-end gap-1.5">
                           <span className="rounded-md bg-[#fde3c8] px-1.5 py-0.5 text-xs font-bold uppercase text-[#9a4a0b]">
                             Chưa nhận tiền{packOrderExpired(o) ? " · hết hạn QR" : ""}
                           </span>
-                          <form action={confirmPackPaid}>
-                            <input type="hidden" name="order" value={o.id} />
-                            <ConfirmButton
-                              message={
-                                `Mở app ngân hàng kiểm tra trước: đã có khoản ${formatVnd(o.amount)}, nội dung “${note}”, ` +
-                                `chuyển sau ${formatDateTime(o.created_at)} chưa?\n\nOK = xác nhận đã nhận tiền (chưa gửi pack, bước sau mới gửi).`
-                              }
-                              className="h-8 rounded-md border border-accent px-2 text-xs font-medium text-accent hover:bg-accent hover:text-accent-fg"
-                            >
-                              Xác nhận đã nhận tiền
-                            </ConfirmButton>
-                          </form>
+                          <PackSendForm
+                            action={confirmAndSendPack}
+                            orderId={o.id}
+                            orderedId={o.pack_id}
+                            orderedName={o.pack_name}
+                            phone={formatPhone(o.phone)}
+                            packs={options}
+                            buttonLabel="Đã nhận tiền · Gửi pack"
+                            confirmLead={
+                              `Mở app ngân hàng kiểm tra trước: đã có khoản ${formatVnd(o.amount)}, nội dung “${note}”, ` +
+                              `chuyển sau ${formatDateTime(o.created_at)} chưa?`
+                            }
+                          />
                           <form action={cancelPackOrder}>
                             <input type="hidden" name="order" value={o.id} />
                             <ConfirmButton message={`Hủy đơn pack #${o.id} của ${formatPhone(o.phone)}?`} className="text-xs text-muted underline underline-offset-2 hover:text-[#b33a28]">
@@ -243,15 +245,26 @@ export async function PackOrdersSection({ message }: { message?: string }) {
                           <a href={`/pack/don/${o.token}`} target="_blank" rel="noreferrer" className="text-xs text-accent underline underline-offset-2">
                             Mở trang đơn của khách
                           </a>
-                          <form action={undoPackSent}>
-                            <input type="hidden" name="order" value={o.id} />
-                            <ConfirmButton
-                              message={`Thu hồi pack đã gửi cho đơn #${o.id}? Khách sẽ không tải được nữa; đơn trở lại “Đã nhận tiền” để gửi lại.`}
-                              className="text-xs text-muted underline underline-offset-2 hover:text-[#b33a28]"
-                            >
-                              Thu hồi
-                            </ConfirmButton>
-                          </form>
+                          <div className="flex gap-3">
+                            <form action={undoPackSent}>
+                              <input type="hidden" name="order" value={o.id} />
+                              <ConfirmButton
+                                message={`Gửi nhầm pack cho đơn #${o.id}? Khách sẽ không tải được pack này nữa; tiền vẫn ghi nhận, đơn chờ bạn gửi lại đúng pack.`}
+                                className="text-xs text-muted underline underline-offset-2 hover:text-[#b33a28]"
+                              >
+                                Gửi lại pack khác
+                              </ConfirmButton>
+                            </form>
+                            <form action={undoPackOrder}>
+                              <input type="hidden" name="order" value={o.id} />
+                              <ConfirmButton
+                                message={`Hoàn tác đơn pack #${o.id}? Chỉ làm khi lỡ bấm nhầm, khách chưa chuyển tiền: đơn trở lại “Chưa nhận tiền” và khách không tải được nữa.`}
+                                className="text-xs text-muted underline underline-offset-2 hover:text-[#b33a28]"
+                              >
+                                Hoàn tác
+                              </ConfirmButton>
+                            </form>
+                          </div>
                         </div>
                       ) : (
                         <span className="rounded-md bg-[#ede7d7] px-1.5 py-0.5 text-xs font-medium text-[#5e6b60]">Đã hủy</span>
