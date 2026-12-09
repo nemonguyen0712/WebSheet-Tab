@@ -17,7 +17,7 @@ export async function buyPack(formData: FormData) {
   if (await getPaymentPause()) redirect(back);
   const phone = normalizePhone(String(formData.get("phone") ?? ""));
   if (!phone) redirect(`${back}?loi=sdt`);
-  const pack = await getPack(packId);
+  const pack = await getPack(packId, true); // fresh: the price and sale status as set right now
   if (!pack || !forSale(pack)) redirect("/pack");
 
   const admin = createAdminClient();

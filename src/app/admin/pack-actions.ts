@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { notFound, redirect } from "next/navigation";
 import { folderIdFrom } from "@/lib/drive-folders";
 import { parseVnd } from "@/lib/money";
-import { getPack, setPacksRoot } from "@/lib/packs";
+import { forgetPacks, getPack, setPacksRoot } from "@/lib/packs";
 import { listFolderItems } from "@/lib/source";
 import { createAdminClient } from "@/lib/supabase/server";
 import { getViewer } from "@/lib/viewer";
@@ -15,6 +15,7 @@ async function requireAdmin() {
 }
 
 function done(message: string): never {
+  forgetPacks();
   revalidatePath("/admin");
   redirect(`/admin?pack=${message}#pack`);
 }

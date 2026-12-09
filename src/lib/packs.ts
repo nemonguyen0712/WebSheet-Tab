@@ -70,7 +70,25 @@ export async function setPacksRoot(folderId: string) {
  * Every pack folder under the root, with its price and sale status (default: not priced, not on sale).
  * `fresh` reads Drive now instead of the 5-minute cache.
  */
-export async function listPacks(fresh = false): Promise<{ packs: Pack[]; error: string | null; tableMissing: boolean }> {
+type PackList = { packs: Pack[]; error: string | null; tableMissing: boolean };
+
+/** Kept a minute per server process (Worker isolate), since the home page shows packs on every visit; /admin reads fresh. */
+const LIST_TTL_MS = 60_000;
+let listMemo: { expires: number; value: Promise<PackList> } | null = null;
+
+export function forgetPacks() {
+  listMemo = null;
+}
+
+export function listPacks(fresh = false): Promise<PackList> {
+  if (!fresh && listMemo && listMemo.expires > Date.now()) return listMemo.value;
+  const value = loadPacks(fresh);
+  listMemo = { expires: Date.now() + LIST_TTL_MS, value };
+  value.then((r) => r.error && (listMemo = null), () => (listMemo = null));
+  return value;
+}
+
+async function loadPacks(fresh: boolean): Promise<PackList> {
   const root = await getPacksRoot();
   if (!root.id) return { packs: [], error: null, tableMissing: root.tableMissing };
   let folders: DriveItem[];
