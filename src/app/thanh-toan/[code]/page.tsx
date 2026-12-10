@@ -34,7 +34,7 @@ export default async function PaymentPage({
 
   return (
     <main className="mx-auto max-w-md px-4 py-10">
-      <div className="rounded-2xl border border-border bg-surface p-6 text-center">
+      <div className="card p-6 text-center">
         <p className="text-sm text-muted">
           Đơn #{order.order_code} · tạo lúc {formatDateTime(order.created_at)}
         </p>
@@ -49,7 +49,7 @@ export default async function PaymentPage({
             {viewer.paidUntil && (
               <p className="mt-1 text-muted">Bạn xem được toàn bộ kho Oliu đến {formatDate(viewer.paidUntil)}.</p>
             )}
-            <Link href="/" className="mt-6 inline-flex h-11 items-center rounded-xl bg-accent px-5 font-medium text-accent-fg">
+            <Link href="/" className="btn btn-primary mt-6">
               Vào xem bài
             </Link>
           </>
@@ -58,7 +58,7 @@ export default async function PaymentPage({
         {order.status === "cancelled" || (order.status === "pending" && huy) ? (
           <>
             <p className="mt-6 font-semibold">Đơn đã bị hủy</p>
-            <Link href="/dang-ky" className="mt-4 inline-flex h-11 items-center rounded-xl border border-border px-5 hover:border-accent">
+            <Link href="/dang-ky" className="btn btn-outline mt-4">
               Chọn lại gói
             </Link>
           </>
@@ -72,14 +72,14 @@ export default async function PaymentPage({
               được kích hoạt.
             </p>
             <div className="mt-5 flex flex-wrap justify-center gap-2">
-              <Link href="/dang-ky" className="inline-flex h-11 items-center rounded-xl bg-accent px-5 font-medium text-accent-fg">
+              <Link href="/dang-ky" className="btn btn-primary">
                 Tạo đơn mới
               </Link>
               <a
                 href={zalo().url}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex h-11 items-center rounded-xl border border-border px-5 hover:border-accent"
+                className="btn btn-outline"
               >
                 Nhắn Zalo
               </a>
@@ -101,7 +101,7 @@ export default async function PaymentPage({
               order.checkout_url && (
                 <a
                   href={order.checkout_url}
-                  className="mt-6 inline-flex h-11 items-center rounded-xl bg-accent px-5 font-medium text-accent-fg"
+                  className="btn btn-primary mt-6"
                 >
                   Mở trang thanh toán
                 </a>
@@ -132,7 +132,7 @@ export default async function PaymentPage({
                       href={zalo().url}
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-4 inline-flex h-11 items-center rounded-xl bg-[#0068ff] px-5 font-medium text-white hover:opacity-90"
+                      className="btn btn-zalo mt-4"
                     >
                       Nhắn Zalo báo đã chuyển khoản
                     </a>

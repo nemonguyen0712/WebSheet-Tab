@@ -97,7 +97,7 @@ export function LoginForm({ next, initialMode, zaloUrl }: { next: string; initia
     <button
       type="submit"
       disabled={busy}
-      className="h-10 w-full rounded-xl bg-accent font-medium text-accent-fg hover:opacity-90 disabled:opacity-60"
+      className="btn btn-primary w-full"
     >
       {busy ? "Đang xử lý…" : label}
     </button>

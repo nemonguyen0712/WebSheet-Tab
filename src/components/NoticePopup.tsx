@@ -89,7 +89,7 @@ export function NoticePopup({
           ref={button}
           type="button"
           onClick={close}
-          className="mt-6 h-12 w-full rounded-xl bg-[#c9a464] text-base font-semibold text-[#17130c] hover:opacity-90"
+          className="btn btn-lg btn-brass mt-6 w-full"
         >
           Đã hiểu
         </button>

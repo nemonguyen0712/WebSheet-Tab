@@ -129,7 +129,7 @@ export function DonateDialog({
               ref={closeButton}
               type="button"
               onClick={close}
-              className="mt-3 h-10 w-full rounded-xl border border-[#c9a464]/50 text-sm font-semibold text-[#e2c58f] hover:bg-black/25"
+              className="btn mt-3 w-full border-[#c9a464]/50 text-[#e2c58f] hover:bg-black/25"
             >
               Đóng
             </button>

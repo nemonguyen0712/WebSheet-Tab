@@ -78,13 +78,13 @@ export async function MoneySection({ month, message }: { month?: string; message
   const gifts = entries.filter((e) => e.kind === "donation").reduce((s, e) => s + e.amount, 0);
 
   return (
-    <section id="tien" className="scroll-mt-20 rounded-2xl border border-border bg-surface p-5">
+    <section id="tien" className="scroll-mt-20 card">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-semibold">Quản lý tiền · tháng {range.label}</h2>
         <div className="flex items-center gap-2">
           <MonthPicker months={months} value={range.key} />
           {!range.isCurrent && (
-            <Link href="/admin#tien" scroll={false} className="h-9 rounded-lg border border-border px-3 text-sm leading-9 hover:border-accent">
+            <Link href="/admin#tien" scroll={false} className="btn btn-sm btn-outline">
               Tháng này
             </Link>
           )}
@@ -97,9 +97,9 @@ export async function MoneySection({ month, message }: { month?: string; message
         <Total label="Tổng tiền vào" value={plans + gifts} count={entries.length} tone="bg-surface-2 text-fg" />
       </div>
 
-      {message && MESSAGES[message] && <p className="mt-3 rounded-lg bg-accent-soft px-3 py-2 text-sm">{MESSAGES[message]}</p>}
+      {message && MESSAGES[message] && <p className="mt-3 alert alert-ok">{MESSAGES[message]}</p>}
       {tableMissing && (
-        <p className="mt-3 rounded-lg bg-[#fbe7e4] px-3 py-2 text-sm text-[#8a2d22]">
+        <p className="mt-3 alert alert-error">
           Chưa tạo bảng ủng hộ: mở Supabase → SQL Editor, chạy file <code>supabase/migrations/006_donations.sql</code>.
         </p>
       )}
@@ -116,7 +116,7 @@ export async function MoneySection({ month, message }: { month?: string; message
           <input name="donor" placeholder="Người ủng hộ (không bắt buộc)" maxLength={80} autoComplete="off" className={input} />
           <input name="note" placeholder="Ghi chú (không bắt buộc)" maxLength={200} autoComplete="off" className={input} />
           <input name="received_at" type="datetime-local" title="Thời gian nhận (để trống = bây giờ)" className={input} />
-          <button className="h-9 rounded-lg bg-accent px-4 text-sm font-medium text-accent-fg hover:bg-deep">Lưu</button>
+          <button className="btn btn-sm btn-primary">Lưu</button>
         </form>
       </details>
 
@@ -138,8 +138,8 @@ export async function MoneySection({ month, message }: { month?: string; message
                   <td className="py-2 tabular-nums text-muted">{formatDateTime(e.at)}</td>
                   <td className="py-2">
                     <span
-                      className={`rounded-md px-1.5 py-0.5 text-xs font-medium ${
-                        e.kind === "plan" ? "bg-[#dfede3] text-[#245c3b]" : "bg-[#fbe9d6] text-[#8a4b12]"
+                      className={`badge ${
+                        e.kind === "plan" ? "badge-ok" : "bg-[#fbe9d6] text-[#8a4b12]"
                       }`}
                     >
                       {e.kind === "plan" ? "Mua gói" : "Ủng hộ"}
@@ -155,7 +155,7 @@ export async function MoneySection({ month, message }: { month?: string; message
                         <input type="hidden" name="month" value={range.key} />
                         <ConfirmButton
                           message={`Xoá khoản ủng hộ ${formatVnd(e.amount)} của ${e.who}?`}
-                          className="ml-2 text-xs font-normal text-muted underline underline-offset-2 hover:text-[#b33a28]"
+                          className="link-action ml-2 font-normal"
                         >
                           Xoá
                         </ConfirmButton>
@@ -174,7 +174,7 @@ export async function MoneySection({ month, message }: { month?: string; message
   );
 }
 
-const input = "h-9 min-w-0 rounded-lg border border-border bg-bg px-3 text-sm";
+const input = "input input-sm";
 
 function Total({ label, value, count, tone }: { label: string; value: number; count: number; tone: string }) {
   return (

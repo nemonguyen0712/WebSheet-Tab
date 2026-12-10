@@ -222,7 +222,7 @@ export default async function AdminPage({
 
       <PauseSection status={tamdung} />
       {matkhau && PASSWORD_MESSAGES[matkhau] && (
-        <p className="rounded-lg bg-accent-soft px-3 py-2 text-sm">{PASSWORD_MESSAGES[matkhau]}</p>
+        <p className="alert alert-ok">{PASSWORD_MESSAGES[matkhau]}</p>
       )}
 
       <div className="grid gap-3 sm:grid-cols-3">
@@ -238,7 +238,7 @@ export default async function AdminPage({
 
       <AccountGrantSection status={captk} tk={tk} days={ngay} msg={msg} viewerId={viewer.id} />
 
-      <section className="rounded-2xl border border-border bg-surface p-5">
+      <section className="card">
         <h2 className="font-semibold">Lưu lượng</h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-3">
           <Stat label={`Đang online (${ONLINE_WINDOW_MS / 60_000} phút qua)`} value={String(onlineCount ?? 0)} />
@@ -252,7 +252,7 @@ export default async function AdminPage({
         </p>
       </section>
 
-      <section id="drive" className="scroll-mt-20 rounded-2xl border border-border bg-surface p-5">
+      <section id="drive" className="scroll-mt-20 card">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-semibold">Thư mục Google Drive</h2>
           <form action={syncDrive}>
@@ -265,12 +265,12 @@ export default async function AdminPage({
           <b className="font-mono text-fg">{saEmail ?? "(chưa cấu hình tài khoản dịch vụ)"}</b>, rồi dán link thư mục vào ô dưới.
         </p>
         {tableMissing && (
-          <p className="mt-3 rounded-lg bg-[#fbe7e4] px-3 py-2 text-sm text-[#8a2d22]">
+          <p className="mt-3 alert alert-error">
             Chưa tạo bảng lưu thư mục: mở Supabase → SQL Editor, chạy file <code>supabase/migrations/004_drive_folders.sql</code>.
           </p>
         )}
         {thumuc && FOLDER_MESSAGES[thumuc] && (
-          <p className="mt-3 rounded-lg bg-accent-soft px-3 py-2 text-sm">
+          <p className="mt-3 alert alert-ok">
             {FOLDER_MESSAGES[thumuc]}
             {thumuc === "ok" && so ? ` Thư mục có ${so} bài.` : ""}
           </p>
@@ -303,7 +303,7 @@ export default async function AdminPage({
                 {f.source === "admin" ? (
                   <form action={removeFolder}>
                     <input type="hidden" name="id" value={f.id} />
-                    <button className="h-8 rounded-md border border-border px-2 text-xs hover:border-[#b33a28] hover:text-[#b33a28]">
+                    <button className="btn btn-sm btn-outline-danger">
                       Gỡ khỏi web
                     </button>
                   </form>
@@ -320,17 +320,17 @@ export default async function AdminPage({
               name="folder"
               required
               placeholder="Link thư mục Drive (https://drive.google.com/drive/folders/…)"
-              className="h-9 min-w-0 flex-1 rounded-lg border border-border bg-bg px-3 text-sm"
+              className="input input-sm flex-1"
               autoComplete="off"
             />
             <input
               name="label"
               placeholder="Tên gợi nhớ (vd: Drive của Nam)"
               maxLength={60}
-              className="h-9 rounded-lg border border-border bg-bg px-3 text-sm sm:w-56"
+              className="input input-sm sm:w-56"
               autoComplete="off"
             />
-            <button className="h-9 rounded-lg bg-accent px-4 text-sm font-medium text-accent-fg hover:bg-deep">Thêm thư mục</button>
+            <button className="btn btn-sm btn-primary">Thêm thư mục</button>
           </div>
           <fieldset className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
             <legend className="sr-only">Thư mục này chứa phần nào</legend>
@@ -355,7 +355,7 @@ export default async function AdminPage({
         </form>
       </section>
 
-      <section id="yeu-cau" className="scroll-mt-20 rounded-2xl border border-border bg-surface p-5">
+      <section id="yeu-cau" className="scroll-mt-20 card">
         <h2 className="font-semibold">
           Yêu cầu bài <span className="font-normal text-muted">({openRequests.length} đang chờ)</span>
         </h2>
@@ -364,7 +364,7 @@ export default async function AdminPage({
           “Từ chối” thì khách được trả lại lượt (ghi lý do để khách biết).
         </p>
         {requestsTableMissing && (
-          <p className="mt-3 rounded-lg bg-[#fbe7e4] px-3 py-2 text-sm text-[#8a2d22]">
+          <p className="mt-3 alert alert-error">
             Chưa tạo bảng yêu cầu: mở Supabase → SQL Editor, chạy file <code>supabase/migrations/005_song_requests.sql</code>.
           </p>
         )}
@@ -386,17 +386,17 @@ export default async function AdminPage({
                     name="note"
                     placeholder="Phản hồi cho khách (không bắt buộc; nên ghi lý do khi từ chối)"
                     maxLength={300}
-                    className="h-8 min-w-0 flex-1 rounded-md border border-border bg-bg px-2 text-xs"
+                    className="input input-sm flex-1"
                     autoComplete="off"
                   />
                   <span className="flex gap-2">
-                    <button name="status" value="done" className="h-8 rounded-md bg-accent px-3 text-xs font-medium text-accent-fg hover:bg-deep">
+                    <button name="status" value="done" className="btn btn-sm btn-primary">
                       Đã xong
                     </button>
                     <button
                       name="status"
                       value="rejected"
-                      className="h-8 rounded-md border border-border px-3 text-xs hover:border-[#b33a28] hover:text-[#b33a28]"
+                      className="btn btn-sm btn-outline-danger"
                     >
                       Từ chối
                     </button>
@@ -426,7 +426,7 @@ export default async function AdminPage({
         )}
       </section>
 
-      <section className="rounded-2xl border border-border bg-surface p-5">
+      <section className="card">
         <h2 className="font-semibold">Xem nhiều nhất 24 giờ qua</h2>
         <p className="mt-1 text-sm text-muted">
           Mỗi tài khoản mở tối đa {FILE_VIEW_LIMIT_PER_HOUR} file khác nhau mỗi giờ. Ai mở số file bất thường (gần như cả kho) có thể
@@ -465,7 +465,7 @@ export default async function AdminPage({
         )}
       </section>
 
-      <section className="rounded-2xl border border-border bg-surface p-5">
+      <section className="card">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-semibold">Người dùng</h2>
           <form className="flex gap-2">
@@ -473,9 +473,9 @@ export default async function AdminPage({
               name="q"
               defaultValue={q}
               placeholder="Tìm tên đăng nhập / SĐT (lọc cả đơn)…"
-              className="h-9 w-56 max-w-full rounded-lg border border-border bg-bg px-3 text-sm"
+              className="input input-sm w-56 max-w-full"
             />
-            <button className="h-9 rounded-lg border border-border px-3 text-sm hover:border-accent">Tìm</button>
+            <button className="btn btn-sm btn-outline">Tìm</button>
           </form>
         </div>
         <div className="mt-3 overflow-x-auto">
@@ -507,13 +507,13 @@ export default async function AdminPage({
                             key={d}
                             name="days"
                             value={d}
-                            className="h-8 rounded-md border border-border px-2 text-xs hover:border-accent"
+                            className="btn btn-sm btn-outline"
                           >
                             +{d} ngày
                           </button>
                         ))}
                         {active && (
-                          <button name="days" value={0} className="h-8 rounded-md border border-border px-2 text-xs text-red-600 hover:border-red-400">
+                          <button name="days" value={0} className="btn btn-sm btn-outline-danger">
                             Hết hạn
                           </button>
                         )}
@@ -523,11 +523,11 @@ export default async function AdminPage({
                         <input
                           name="password"
                           placeholder="Mật khẩu mới"
-                          className="h-8 w-32 rounded-md border border-border bg-bg px-2 text-xs"
+                          className="input input-sm w-32"
                           autoComplete="off"
                           required
                         />
-                        <button className="h-8 rounded-md border border-border px-2 text-xs hover:border-accent">Đặt lại MK</button>
+                        <button className="btn btn-sm btn-outline">Đặt lại MK</button>
                       </form>
                     </td>
                   </tr>
@@ -538,7 +538,7 @@ export default async function AdminPage({
         </div>
       </section>
 
-      <section className="rounded-2xl border border-border bg-surface p-5">
+      <section className="card">
         <h2 id="don" className="scroll-mt-20 font-semibold">Đơn gần đây</h2>
         <p className="mt-1 text-sm text-muted">
           Chuyển khoản tay: nội dung chuyển khoản là số điện thoại của khách. Thấy trong app ngân hàng có khoản đúng số tiền, đúng
@@ -579,7 +579,7 @@ export default async function AdminPage({
                         // Unpaid: the badge says so outright; confirming asks first, since it adds the days at once.
                         <form action={confirmOrder} className="inline-flex flex-col items-end gap-1.5">
                           <input type="hidden" name="order" value={o.order_code} />
-                          <span className="rounded-md bg-[#fde3c8] px-1.5 py-0.5 text-xs font-bold uppercase text-[#9a4a0b]">
+                          <span className="badge badge-warn">
                             Chưa nhận tiền{isExpired(o) ? " · hết hạn QR" : ""}
                           </span>
                           <ConfirmButton
@@ -588,7 +588,7 @@ export default async function AdminPage({
                               `nội dung “${buyer ? bankTransferNote(o, buyer.phone) : ""}”, chuyển sau ${formatDateTime(o.created_at)} chưa?\n\n` +
                               `OK = xác nhận đã nhận tiền và cộng ${getPlan(o.plan)?.label ?? o.plan} cho ${buyer?.username ?? "khách"}.`
                             }
-                            className="h-8 rounded-md border border-accent px-2 text-xs font-medium text-accent hover:bg-accent hover:text-accent-fg"
+                            className="btn btn-sm btn-primary"
                           >
                             Xác nhận đã nhận tiền
                           </ConfirmButton>
@@ -599,7 +599,7 @@ export default async function AdminPage({
                           <StatusBadge status="paid" />
                           <ConfirmButton
                             message={`Hoàn tác đơn #${o.order_code} của ${buyer?.username ?? "khách"}? Đơn bị huỷ và trừ lại ${getPlan(o.plan)?.label ?? o.plan} đã cộng (chỉ làm khi lỡ xác nhận nhầm, khách chưa chuyển tiền).`}
-                            className="text-xs text-muted underline underline-offset-2 hover:text-[#b33a28]"
+                            className="link-action"
                           >
                             Hoàn tác
                           </ConfirmButton>
@@ -621,7 +621,7 @@ export default async function AdminPage({
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-border bg-surface p-4">
+    <div className="card p-4">
       <p className="text-sm text-muted">{label}</p>
       <p className="mt-1 text-2xl font-bold tracking-tight">{value}</p>
     </div>

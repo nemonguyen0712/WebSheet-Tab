@@ -41,9 +41,9 @@ const MESSAGES: Record<string, string> = {
 };
 
 const STATUS_STYLE = {
-  pending: "bg-[#f5e9d3] text-[#8a5f1e]",
-  done: "bg-[#dfede3] text-[#245c3b]",
-  rejected: "bg-[#ede7d7] text-[#5e6b60]",
+  pending: "badge-pending",
+  done: "badge-ok",
+  rejected: "badge-muted",
 } as const;
 
 /** The 1st of next month (Vietnam time), when requests reset. */
@@ -69,7 +69,7 @@ export default async function RequestPage({ searchParams }: { searchParams: Prom
       ])
     : [0, { data: [] }];
   const mine = (data ?? []) as SongRequest[];
-  const input = "w-full rounded-md border border-border bg-bg px-3 text-base outline-none focus:border-accent focus:ring-2 focus:ring-accent/20";
+  const input = "input w-full";
 
   return (
     <main className="mx-auto max-w-2xl space-y-6 px-4 py-8">
@@ -82,15 +82,15 @@ export default async function RequestPage({ searchParams }: { searchParams: Prom
       </div>
 
       {!viewer.active ? (
-        <section className="rounded-2xl border border-border bg-surface p-5 text-center">
+        <section className="card text-center">
           <p className="font-medium">Yêu cầu bài dành cho tài khoản đã đăng ký gói.</p>
-          <Link href="/dang-ky?khoa=1" className="mt-4 inline-flex h-11 items-center rounded-xl bg-accent px-5 font-medium text-accent-fg">
+          <Link href="/dang-ky?khoa=1" className="btn btn-primary mt-4">
             Đăng ký gói
           </Link>
         </section>
       ) : (
-        <section className="rounded-2xl border border-border bg-surface p-5">
-          {gui && MESSAGES[gui] && <p className="mb-4 rounded-lg bg-accent-soft px-3 py-2 text-sm">{MESSAGES[gui]}</p>}
+        <section className="card">
+          {gui && MESSAGES[gui] && <p className="mb-4 alert alert-ok">{MESSAGES[gui]}</p>}
           {left === null ? (
             <p className="text-sm text-muted">Chức năng đang được cài đặt, bạn quay lại sau nhé.</p>
           ) : (
@@ -105,7 +105,7 @@ export default async function RequestPage({ searchParams }: { searchParams: Prom
               <form action={sendRequest} className="mt-4 space-y-3">
                 <label className="block">
                   <span className="text-sm text-muted">Tên bài (và ca sĩ)</span>
-                  <input name="title" required minLength={2} maxLength={120} disabled={!left} className={`${input} mt-1 h-11`} />
+                  <input name="title" required minLength={2} maxLength={120} disabled={!left} className={`${input} mt-1`} />
                 </label>
                 <fieldset className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm" disabled={!left}>
                   <legend className="sr-only">Phần</legend>
@@ -127,7 +127,7 @@ export default async function RequestPage({ searchParams }: { searchParams: Prom
                 <button
                   type="submit"
                   disabled={!left}
-                  className="h-11 rounded-md bg-accent px-5 text-sm font-medium text-accent-fg hover:bg-deep disabled:opacity-50"
+                  className="btn btn-primary"
                 >
                   Gửi yêu cầu
                 </button>
@@ -138,7 +138,7 @@ export default async function RequestPage({ searchParams }: { searchParams: Prom
       )}
 
       {mine.length > 0 && (
-        <section className="rounded-2xl border border-border bg-surface p-5">
+        <section className="card">
           <h2 className="font-semibold">Yêu cầu của bạn</h2>
           <ul className="mt-3 divide-y divide-border text-sm">
             {mine.map((r) => (
@@ -150,7 +150,7 @@ export default async function RequestPage({ searchParams }: { searchParams: Prom
                   {r.admin_note && <span className="mt-0.5 block text-xs">Phản hồi: {r.admin_note}</span>}
                   {r.status === "rejected" && <span className="block text-xs text-muted">Đã trả lại lượt cho bạn.</span>}
                 </span>
-                <span className={`shrink-0 rounded-md px-1.5 py-0.5 text-xs font-medium ${STATUS_STYLE[r.status]}`}>
+                <span className={`badge shrink-0 ${STATUS_STYLE[r.status]}`}>
                   {REQUEST_STATUS_LABEL[r.status]}
                 </span>
               </li>

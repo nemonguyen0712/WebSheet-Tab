@@ -61,12 +61,12 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
         </div>
       )}
       {viewer?.active && viewer.paidUntil && (
-        <p className="mt-4 rounded-lg bg-accent-soft px-3 py-2 text-center text-sm">
+        <p className="mt-4 alert alert-ok text-center text-sm">
           Gói của bạn còn hạn đến <b>{formatDate(viewer.paidUntil)}</b>. Gia hạn thì 30 ngày mới được cộng nối tiếp vào hạn hiện tại.
         </p>
       )}
       {pending && (
-        <p className="mt-4 rounded-lg bg-accent-soft px-3 py-2 text-center text-sm">
+        <p className="mt-4 alert alert-ok text-center text-sm">
           Bạn có đơn <b>#{pending.order_code}</b> tạo lúc {formatDateTime(pending.created_at)} đang chờ thanh toán. Bấm nút bên
           dưới để mở lại đơn đó, không tạo đơn mới.
         </p>
@@ -91,7 +91,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
         <button
           type="submit"
           disabled={Boolean(pause)}
-          className="mt-6 h-12 w-full rounded-xl bg-accent font-medium text-accent-fg hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+          className="btn btn-lg btn-primary mt-6 w-full"
         >
           {pause
             ? "Tạm dừng nhận thanh toán"

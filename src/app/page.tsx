@@ -29,7 +29,7 @@ export default async function Home() {
           </div>
           <Link
             href={viewer ? "/dang-ky" : "/dang-nhap?next=/dang-ky"}
-            className="mt-5 inline-flex h-12 w-full shrink-0 items-center justify-center rounded-md bg-accent px-7 font-semibold text-accent-fg hover:bg-deep sm:mt-0 sm:w-auto"
+            className="btn btn-lg btn-primary mt-5 w-full sm:mt-0 sm:w-auto"
           >
             Đăng ký ngay
           </Link>

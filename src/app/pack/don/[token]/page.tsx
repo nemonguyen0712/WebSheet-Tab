@@ -37,7 +37,7 @@ export default async function PackOrderPage({ params }: { params: Promise<{ toke
 
   return (
     <main className="mx-auto max-w-xl px-4 py-10">
-      <div className="rounded-2xl border border-border bg-surface p-6">
+      <div className="card p-6">
         <p className="text-center text-sm text-muted">
           Đơn pack #{order.id} · {formatPhone(order.phone)} · tạo lúc {formatDateTime(order.created_at)}
         </p>
@@ -80,7 +80,7 @@ export default async function PackOrderPage({ params }: { params: Promise<{ toke
               href={support.url}
               target="_blank"
               rel="noreferrer"
-              className="mt-4 inline-flex h-11 items-center rounded-xl bg-[#0068ff] px-5 font-medium text-white hover:opacity-90"
+              className="btn btn-zalo mt-4"
             >
               Nhắn Zalo báo đã chuyển khoản
             </a>
@@ -99,10 +99,10 @@ export default async function PackOrderPage({ params }: { params: Promise<{ toke
               đơn #{order.id}) để được gửi pack.
             </p>
             <div className="mt-5 flex flex-wrap justify-center gap-2">
-              <Link href={`/pack/${order.pack_id}`} className="inline-flex h-11 items-center rounded-xl bg-accent px-5 font-medium text-accent-fg">
+              <Link href={`/pack/${order.pack_id}`} className="btn btn-primary">
                 Tạo mã mới
               </Link>
-              <a href={support.url} target="_blank" rel="noreferrer" className="inline-flex h-11 items-center rounded-xl border border-border px-5 hover:border-accent">
+              <a href={support.url} target="_blank" rel="noreferrer" className="btn btn-outline">
                 Nhắn Zalo
               </a>
             </div>
@@ -121,7 +121,7 @@ export default async function PackOrderPage({ params }: { params: Promise<{ toke
         {order.status === "cancelled" && (
           <div className="mt-6 text-center">
             <p className="font-semibold">Đơn đã bị hủy</p>
-            <Link href="/pack" className="mt-4 inline-flex h-11 items-center rounded-xl border border-border px-5 hover:border-accent">
+            <Link href="/pack" className="btn btn-outline mt-4">
               Xem các pack
             </Link>
           </div>
@@ -139,7 +139,7 @@ export default async function PackOrderPage({ params }: { params: Promise<{ toke
                   <a
                     href={`/api/pack/${order.token}/zip`}
                     download
-                    className="mx-auto mt-4 flex h-11 w-fit items-center rounded-xl bg-accent px-5 font-medium text-accent-fg hover:opacity-90"
+                    className="btn btn-primary mx-auto mt-4 flex w-fit"
                   >
                     Tải tất cả ({files.length} file, .zip)
                   </a>
@@ -157,7 +157,7 @@ export default async function PackOrderPage({ params }: { params: Promise<{ toke
                     <a
                       href={`/api/pack/${order.token}/${f.id}`}
                       download
-                      className="inline-flex h-9 shrink-0 items-center rounded-lg bg-accent px-3 text-sm font-medium text-accent-fg hover:opacity-90"
+                      className="btn btn-sm btn-primary"
                     >
                       Tải
                     </a>

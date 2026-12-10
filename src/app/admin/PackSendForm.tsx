@@ -58,7 +58,7 @@ export function PackSendForm({
           name="pack"
           value={packId}
           onChange={(e) => setPackId(e.target.value)}
-          className="mt-1 h-9 w-full rounded-lg border border-border bg-surface px-2 text-sm text-fg"
+          className="input input-sm mt-1 w-full"
         >
           {packs.map((p) => (
             <option key={p.id} value={p.id}>
@@ -92,7 +92,7 @@ export function PackSendForm({
       )}
       <button
         disabled={!pack || !pack.files.length}
-        className="h-10 w-full rounded-lg bg-accent px-3 text-sm font-medium text-accent-fg hover:opacity-90 disabled:opacity-50"
+        className="btn btn-sm btn-primary w-full"
       >
         {buttonLabel}
       </button>

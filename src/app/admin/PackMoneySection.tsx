@@ -33,13 +33,13 @@ export async function PackMoneySection({ month }: { month?: string }) {
   const notSent = rows.filter((o) => o.status === "paid").length;
 
   return (
-    <section id="tien-pack" className="scroll-mt-20 rounded-2xl border border-border bg-surface p-5">
+    <section id="tien-pack" className="scroll-mt-20 card">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-semibold">Tiền pack tiếng · tháng {range.label}</h2>
         <div className="flex items-center gap-2">
           <MonthPicker months={months} value={range.key} param="thangpack" hash="tien-pack" />
           {!range.isCurrent && (
-            <Link href="/admin#tien-pack" scroll={false} className="h-9 rounded-lg border border-border px-3 text-sm leading-9 hover:border-accent">
+            <Link href="/admin#tien-pack" scroll={false} className="btn btn-sm btn-outline">
               Tháng này
             </Link>
           )}

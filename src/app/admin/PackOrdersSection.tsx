@@ -79,7 +79,7 @@ export async function PackOrdersSection({ message }: { message?: string }) {
   const origin = await siteUrl();
 
   return (
-    <section id="pack" className="scroll-mt-20 rounded-2xl border border-border bg-surface p-5">
+    <section id="pack" className="scroll-mt-20 card">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-semibold">Đơn pack tiếng</h2>
         <span className="text-sm text-muted">
@@ -94,9 +94,9 @@ export async function PackOrdersSection({ message }: { message?: string }) {
         {ORDER_TTL_MINUTES} phút nhưng đơn vẫn xác nhận được trong 24 giờ.
       </p>
 
-      {message && MESSAGES[message] && <p className="mt-3 rounded-lg bg-accent-soft px-3 py-2 text-sm">{MESSAGES[message]}</p>}
+      {message && MESSAGES[message] && <p className="mt-3 alert alert-ok">{MESSAGES[message]}</p>}
       {missing && (
-        <p className="mt-3 rounded-lg bg-[#fbe7e4] px-3 py-2 text-sm text-[#8a2d22]">
+        <p className="mt-3 alert alert-error">
           Chưa tạo bảng pack: mở Supabase → SQL Editor, chạy file <code>supabase/migrations/008_sound_packs.sql</code>.
         </p>
       )}
@@ -111,7 +111,7 @@ export async function PackOrdersSection({ message }: { message?: string }) {
             placeholder="Link thư mục Drive chứa các pack (mỗi pack 1 thư mục con)"
             className={`${input} flex-1`}
           />
-          <button className="h-9 rounded-lg bg-accent px-4 text-sm font-medium text-accent-fg hover:bg-deep">Lưu thư mục</button>
+          <button className="btn btn-sm btn-primary">Lưu thư mục</button>
         </form>
         {saEmail && (
           <p className="mt-1 text-xs text-muted">
@@ -119,7 +119,7 @@ export async function PackOrdersSection({ message }: { message?: string }) {
             thư mục của pack (nhiều ảnh thì đặt tên ảnh có chữ “cover” hoặc “bia”); ảnh này không nằm trong file khách tải.
           </p>
         )}
-        {driveError && <p className="mt-2 rounded-lg bg-[#fbe7e4] px-3 py-2 text-[#8a2d22]">{driveError}</p>}
+        {driveError && <p className="mt-2 alert alert-error">{driveError}</p>}
         {root.id && !driveError && !packs.length && <p className="mt-2 text-muted">Thư mục chưa có thư mục con nào (mỗi pack là 1 thư mục con).</p>}
 
         {packs.length > 0 && (
@@ -143,7 +143,7 @@ export async function PackOrdersSection({ message }: { message?: string }) {
                   <input type="checkbox" name="active" defaultChecked={p.active} className="size-4 accent-[var(--color-accent)]" />
                   Đang bán
                 </label>
-                <button className="h-9 rounded-lg border border-border px-3 hover:border-accent">Lưu</button>
+                <button className="btn btn-sm btn-outline">Lưu</button>
               </form>
             ))}
           </div>
@@ -186,7 +186,7 @@ export async function PackOrdersSection({ message }: { message?: string }) {
                     <td className="py-2 text-right">
                       {o.status === "pending" ? (
                         <div className="inline-flex w-72 flex-col items-end gap-1.5">
-                          <span className="rounded-md bg-[#fde3c8] px-1.5 py-0.5 text-xs font-bold uppercase text-[#9a4a0b]">
+                          <span className="badge badge-warn">
                             Chưa nhận tiền{packOrderExpired(o) ? " · hết hạn QR" : ""}
                           </span>
                           <PackSendForm
@@ -204,14 +204,14 @@ export async function PackOrdersSection({ message }: { message?: string }) {
                           />
                           <form action={cancelPackOrder}>
                             <input type="hidden" name="order" value={o.id} />
-                            <ConfirmButton message={`Hủy đơn pack #${o.id} của ${formatPhone(o.phone)}?`} className="text-xs text-muted underline underline-offset-2 hover:text-[#b33a28]">
+                            <ConfirmButton message={`Hủy đơn pack #${o.id} của ${formatPhone(o.phone)}?`} className="link-action">
                               Hủy đơn
                             </ConfirmButton>
                           </form>
                         </div>
                       ) : o.status === "paid" ? (
                         <div className="inline-flex w-72 flex-col items-end gap-1.5">
-                          <span className="rounded-md bg-[#e3ecf7] px-1.5 py-0.5 text-xs font-bold uppercase text-[#2a4f80]">Đã nhận tiền · chưa gửi</span>
+                          <span className="badge badge-info uppercase">Đã nhận tiền · chưa gửi</span>
                           <details className="w-full" open>
                             <summary className="cursor-pointer text-xs font-medium text-accent">Kiểm tra & gửi pack</summary>
                             <PackSendForm
@@ -227,7 +227,7 @@ export async function PackOrdersSection({ message }: { message?: string }) {
                             <input type="hidden" name="order" value={o.id} />
                             <ConfirmButton
                               message={`Hoàn tác đơn pack #${o.id}? Đơn trở lại “Chưa nhận tiền” (chỉ làm khi lỡ xác nhận nhầm).`}
-                              className="text-xs text-muted underline underline-offset-2 hover:text-[#b33a28]"
+                              className="link-action"
                             >
                               Hoàn tác
                             </ConfirmButton>
@@ -235,12 +235,12 @@ export async function PackOrdersSection({ message }: { message?: string }) {
                         </div>
                       ) : o.status === "sent" ? (
                         <div className="inline-flex w-72 flex-col items-end gap-1.5">
-                          <span className="rounded-md bg-[#dfede3] px-1.5 py-0.5 text-xs font-medium text-[#245c3b]">Đã gửi pack</span>
+                          <span className="badge badge-ok">Đã gửi pack</span>
                           <input
                             readOnly
                             value={`${origin}/pack/don/${o.token}`}
                             title="Link đơn của khách, copy để gửi qua Zalo"
-                            className="h-8 w-full rounded-md border border-border bg-bg px-2 font-mono text-xs select-all"
+                            className="input input-sm w-full font-mono text-xs select-all"
                           />
                           <a href={`/pack/don/${o.token}`} target="_blank" rel="noreferrer" className="text-xs text-accent underline underline-offset-2">
                             Mở trang đơn của khách
@@ -250,7 +250,7 @@ export async function PackOrdersSection({ message }: { message?: string }) {
                               <input type="hidden" name="order" value={o.id} />
                               <ConfirmButton
                                 message={`Gửi nhầm pack cho đơn #${o.id}? Khách sẽ không tải được pack này nữa; tiền vẫn ghi nhận, đơn chờ bạn gửi lại đúng pack.`}
-                                className="text-xs text-muted underline underline-offset-2 hover:text-[#b33a28]"
+                                className="link-action"
                               >
                                 Gửi lại pack khác
                               </ConfirmButton>
@@ -259,7 +259,7 @@ export async function PackOrdersSection({ message }: { message?: string }) {
                               <input type="hidden" name="order" value={o.id} />
                               <ConfirmButton
                                 message={`Hoàn tác đơn pack #${o.id}? Chỉ làm khi lỡ bấm nhầm, khách chưa chuyển tiền: đơn trở lại “Chưa nhận tiền” và khách không tải được nữa.`}
-                                className="text-xs text-muted underline underline-offset-2 hover:text-[#b33a28]"
+                                className="link-action"
                               >
                                 Hoàn tác
                               </ConfirmButton>
@@ -267,7 +267,7 @@ export async function PackOrdersSection({ message }: { message?: string }) {
                           </div>
                         </div>
                       ) : (
-                        <span className="rounded-md bg-[#ede7d7] px-1.5 py-0.5 text-xs font-medium text-[#5e6b60]">Đã hủy</span>
+                        <span className="badge badge-muted">Đã hủy</span>
                       )}
                     </td>
                   </tr>
@@ -283,4 +283,4 @@ export async function PackOrdersSection({ message }: { message?: string }) {
   );
 }
 
-const input = "h-9 min-w-0 rounded-lg border border-border bg-bg px-3 text-sm";
+const input = "input input-sm";

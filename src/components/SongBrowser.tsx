@@ -185,7 +185,7 @@ export function SongBrowser({ songs, scoped = false }: { songs: Song[]; scoped?:
         <select
           value={sort}
           onChange={(e) => setSort(e.target.value as Sort)}
-          className="h-9 rounded-lg border border-border bg-surface px-2"
+          className="input input-sm bg-surface"
           aria-label="Sắp xếp"
         >
           <option value="az">Tên A → Z</option>

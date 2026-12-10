@@ -43,7 +43,7 @@ export default async function AccountPage() {
     <main className="mx-auto max-w-2xl space-y-6 px-4 py-8">
       <h1 className="rounded-lg bg-surface/90 px-4 py-3 text-2xl font-bold tracking-tight text-deep backdrop-blur-sm">Tài khoản</h1>
 
-      <section className="rounded-2xl border border-border bg-surface p-5">
+      <section className="card">
         <p className="text-sm text-muted">Tên đăng nhập</p>
         <p className="font-medium">{viewer.username}</p>
         <p className="mt-4 text-sm text-muted">Số điện thoại</p>
@@ -57,28 +57,28 @@ export default async function AccountPage() {
           <p className="font-medium">{viewer.paidUntil ? `Đã hết hạn ngày ${formatDate(viewer.paidUntil)}` : "Chưa đăng ký"}</p>
         )}
         <div className="mt-4 flex flex-wrap gap-2">
-          <Link href="/dang-ky" className="inline-flex h-10 items-center rounded-xl bg-accent px-4 text-sm font-medium text-accent-fg">
+          <Link href="/dang-ky" className="btn btn-primary">
             {viewer.active ? "Gia hạn thêm" : "Đăng ký"}
           </Link>
           {viewer.active && (
-            <Link href="/yeu-cau" className="inline-flex h-10 items-center rounded-xl border border-border px-4 text-sm hover:border-accent">
+            <Link href="/yeu-cau" className="btn btn-outline">
               Yêu cầu bài
             </Link>
           )}
           <form action="/auth/dang-xuat" method="post">
-            <button type="submit" className="h-10 rounded-xl border border-border px-4 text-sm hover:border-accent">
+            <button type="submit" className="btn btn-outline">
               Đăng xuất
             </button>
           </form>
         </div>
       </section>
 
-      <section className="rounded-2xl border border-border bg-surface p-5">
+      <section className="card">
         <h2 className="font-semibold">Đổi mật khẩu</h2>
         <PasswordForm />
       </section>
 
-      <section className="rounded-2xl border border-border bg-surface p-5">
+      <section className="card">
         <h2 className="font-semibold">Thiết bị đang dùng</h2>
         <p className="mt-1 text-sm text-muted">
           {MAX_DEVICES === 1
@@ -96,7 +96,7 @@ export default async function AccountPage() {
       </section>
 
       {history.length > 0 && (
-        <section className="rounded-2xl border border-border bg-surface p-5">
+        <section className="card">
           <h2 className="font-semibold">Lịch sử thanh toán</h2>
           <ul className="mt-3 divide-y divide-border text-sm">
             {history.map((o) => {

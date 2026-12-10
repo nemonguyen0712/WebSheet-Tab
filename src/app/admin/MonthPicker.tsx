@@ -22,7 +22,7 @@ export function MonthPicker({
       <select
         value={value}
         onChange={(e) => router.push(`/admin?${param}=${e.target.value}#${hash}`, { scroll: false })}
-        className="h-9 rounded-lg border border-border bg-bg px-2 text-sm"
+        className="input input-sm"
       >
         {years.map((y) => (
           <optgroup key={y} label={`Năm ${y}`}>

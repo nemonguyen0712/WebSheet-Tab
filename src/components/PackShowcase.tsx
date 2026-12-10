@@ -29,7 +29,7 @@ export async function PackShowcase() {
         </div>
         <Link
           href="/pack"
-          className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-md bg-[#c9a464] px-6 font-semibold text-[#11160f] transition hover:bg-[#e2c58f]"
+          className="btn btn-lg btn-brass"
         >
           {packs.length ? `Xem ${packs.length} pack` : "Xem các pack"}
           {cheapest ? <span className="font-normal opacity-80">· từ {formatVnd(cheapest)}</span> : null}

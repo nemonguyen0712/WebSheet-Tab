@@ -24,7 +24,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         {/* The Đăng nhập / Tạo tài khoản tabs already say it; the heading stays for screen readers. */}
         <h1 className="sr-only">{moi ? "Tạo tài khoản" : "Đăng nhập"}</h1>
         {viewer && !viewer.deviceOk && (
-          <p className="mb-3 rounded-lg bg-accent-soft px-3 py-2 text-sm">
+          <p className="mb-3 alert alert-ok">
             {MAX_DEVICES === 1
               ? "Mỗi tài khoản chỉ dùng được 1 thiết bị. Đăng nhập ở đây sẽ đăng xuất thiết bị đang dùng."
               : `Mỗi tài khoản dùng được tối đa ${MAX_DEVICES} thiết bị. Đăng nhập ở đây sẽ đăng xuất thiết bị cũ nhất.`}

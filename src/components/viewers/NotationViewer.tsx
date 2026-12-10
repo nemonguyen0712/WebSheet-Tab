@@ -172,7 +172,7 @@ export function NotationViewer({ url, ext, watermark }: { url: string; ext: stri
           <select
             value={trackIdx}
             onChange={(e) => selectTrack(Number(e.target.value))}
-            className="h-9 max-w-full min-w-0 rounded-lg border border-border bg-surface px-2"
+            className="input input-sm max-w-full bg-surface"
             aria-label="Chọn track"
           >
             {tracks.map((name, i) => (

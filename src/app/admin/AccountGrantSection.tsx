@@ -34,7 +34,7 @@ export async function AccountGrantSection({ status, tk = "", days = "", msg = ""
   const message = status === "loi" ? msg : status && OK_MESSAGES[status]?.(tk, days);
 
   return (
-    <section id="cap-tk" className="scroll-mt-20 rounded-2xl border border-border bg-surface p-5">
+    <section id="cap-tk" className="scroll-mt-20 card">
       <h2 className="font-semibold">Cấp tài khoản</h2>
       <p className="mt-1 text-sm text-muted">
         Tạo tài khoản bằng số điện thoại và mật khẩu (ít nhất {MIN_PASSWORD} ký tự). Đăng nhập bằng số điện thoại hoặc tên đăng nhập;
@@ -44,7 +44,7 @@ export async function AccountGrantSection({ status, tk = "", days = "", msg = ""
         <p className={`mt-3 rounded-lg px-3 py-2 text-sm ${status === "loi" ? "bg-[#fbe7e4] text-[#8a2d22]" : "bg-accent-soft"}`}>{message}</p>
       )}
       {migrationMissing && (
-        <p className="mt-3 rounded-lg bg-[#fbe7e4] px-3 py-2 text-sm text-[#8a2d22]">
+        <p className="mt-3 alert alert-error">
           Muốn cấp quyền quản trị: mở Supabase → SQL Editor, chạy file <code>supabase/migrations/007_admin_accounts.sql</code>. Tạo tài
           khoản khách thì dùng được ngay.
         </p>
@@ -66,14 +66,14 @@ export async function AccountGrantSection({ status, tk = "", days = "", msg = ""
           </label>
           <label className="inline-flex items-center gap-1.5">
             <span className="text-muted">Tặng gói (khách):</span>
-            <select name="days" defaultValue="0" className="h-8 rounded-md border border-border bg-bg px-2 text-sm">
+            <select name="days" defaultValue="0" className="input input-sm">
               <option value="0">Không</option>
               <option value="30">30 ngày</option>
               <option value="90">90 ngày</option>
               <option value="365">365 ngày</option>
             </select>
           </label>
-          <button className="ml-auto h-9 rounded-lg bg-accent px-4 text-sm font-medium text-accent-fg hover:bg-deep">Tạo tài khoản</button>
+          <button className="btn btn-sm btn-primary ml-auto">Tạo tài khoản</button>
         </div>
       </form>
 
@@ -92,7 +92,7 @@ export async function AccountGrantSection({ status, tk = "", days = "", msg = ""
                 <input type="hidden" name="id" value={a.id} />
                 <ConfirmButton
                   message={`Thu hồi quyền quản trị của ${a.username}? Tài khoản vẫn còn, chỉ mất quyền vào /admin.`}
-                  className="text-xs text-muted underline underline-offset-2 hover:text-[#b33a28]"
+                  className="link-action"
                 >
                   Thu hồi quyền
                 </ConfirmButton>
@@ -105,4 +105,4 @@ export async function AccountGrantSection({ status, tk = "", days = "", msg = ""
   );
 }
 
-const input = "h-9 min-w-0 rounded-lg border border-border bg-bg px-3 text-sm";
+const input = "input input-sm";

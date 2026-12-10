@@ -44,7 +44,7 @@ export default async function PacksPage() {
             <Link
               key={p.id}
               href={`/pack/${p.id}`}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface transition hover:border-accent"
+              className="card group flex flex-col overflow-hidden p-0 transition hover:border-accent"
             >
               <PackCover pack={p} className="transition duration-300 group-hover:scale-[1.03]" />
               <div className="flex flex-1 flex-col p-5">
@@ -52,14 +52,14 @@ export default async function PacksPage() {
                 {p.description && <p className="mt-1 line-clamp-3 text-sm text-muted">{p.description}</p>}
                 <div className="mt-auto flex items-center justify-between pt-4">
                   <span className="text-lg font-bold">{formatVnd(p.price ?? 0)}</span>
-                  <span className="rounded-lg bg-accent px-3 py-1.5 text-sm font-medium text-accent-fg">Xem & mua</span>
+                  <span className="btn btn-sm btn-primary">Xem & mua</span>
                 </div>
               </div>
             </Link>
           ))}
         </div>
       ) : (
-        <p className="mt-6 rounded-2xl border border-border bg-surface p-5 text-muted">Chưa có pack nào đang bán, bạn quay lại sau nhé.</p>
+        <p className="mt-6 card text-muted">Chưa có pack nào đang bán, bạn quay lại sau nhé.</p>
       )}
 
       {mine.length > 0 && (

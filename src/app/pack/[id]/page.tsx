@@ -59,7 +59,7 @@ export default async function PackPage({
           )}
         </section>
 
-        <section className="h-fit rounded-2xl border border-border bg-surface p-5">
+        <section className="h-fit card">
           <h2 className="font-semibold">Mua pack này</h2>
           {pause ? (
             <PauseNotice message={pause.message} className="mt-3" />
@@ -75,11 +75,11 @@ export default async function PackPage({
                   autoComplete="tel"
                   placeholder="0901 234 567"
                   defaultValue={viewer ? localPhone(viewer.phone) : ""}
-                  className="mt-1 h-11 w-full rounded-xl border border-border bg-bg px-3"
+                  className="input mt-1 w-full"
                 />
               </label>
-              {loi && ERRORS[loi] && <p className="rounded-lg bg-[#fbe7e4] px-3 py-2 text-sm text-[#8a2d22]">{ERRORS[loi]}</p>}
-              <button className="h-11 w-full rounded-xl bg-accent font-medium text-accent-fg hover:opacity-90">Tạo mã thanh toán</button>
+              {loi && ERRORS[loi] && <p className="alert alert-error">{ERRORS[loi]}</p>}
+              <button className="btn btn-primary w-full">Tạo mã thanh toán</button>
               <p className="text-xs text-muted">
                 Số điện thoại nằm trong nội dung chuyển khoản để mình đối chiếu, và để liên hệ khi cần. Không cần đăng nhập.
               </p>

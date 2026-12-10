@@ -37,7 +37,7 @@ export async function PauseSection({ status }: { status?: string }) {
             <p className="text-sm">
               Khách đang thấy: <i>“{pause.message}”</i>
             </p>
-            <button className="h-10 rounded-lg bg-[#2f7a50] px-4 text-sm font-semibold text-white hover:opacity-90">
+            <button className="btn btn-sm btn-primary">
               Ngân hàng ổn rồi: mở lại thanh toán
             </button>
           </>
@@ -57,7 +57,7 @@ export async function PauseSection({ status }: { status?: string }) {
             />
             <ConfirmButton
               message="Bật tạm ngưng thanh toán? Khách sẽ thấy cảnh báo và không mua gói được cho tới khi bạn tắt."
-              className="h-10 rounded-lg bg-[#b33a28] px-4 text-sm font-semibold text-white hover:opacity-90"
+              className="btn btn-sm btn-danger"
             >
               Ngân hàng đang lỗi: tạm ngưng thanh toán
             </ConfirmButton>

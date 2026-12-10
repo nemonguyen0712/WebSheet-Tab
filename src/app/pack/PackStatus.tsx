@@ -4,13 +4,13 @@ import { type PackOrder, packOrderExpired } from "@/lib/packs";
 export function PackStatus({ order }: { order: Pick<PackOrder, "status" | "created_at"> }) {
   const [label, cls] =
     order.status === "sent"
-      ? ["Đã gửi · tải được", "bg-[#dfede3] text-[#245c3b]"]
+      ? ["Đã gửi · tải được", "badge-ok"]
       : order.status === "paid"
-        ? ["Đã nhận tiền · đang gửi", "bg-[#e3ecf7] text-[#2a4f80]"]
+        ? ["Đã nhận tiền · đang gửi", "badge-info"]
         : order.status === "cancelled"
-          ? ["Đã hủy", "bg-[#ede7d7] text-[#5e6b60]"]
+          ? ["Đã hủy", "badge-muted"]
           : packOrderExpired(order)
-            ? ["Hết hạn QR", "bg-[#ede7d7] text-[#5e6b60]"]
-            : ["Chờ thanh toán", "bg-[#f5e9d3] text-[#8a5f1e]"];
-  return <span className={`rounded-md px-1.5 py-0.5 text-xs font-medium ${cls}`}>{label}</span>;
+            ? ["Hết hạn QR", "badge-muted"]
+            : ["Chờ thanh toán", "badge-pending"];
+  return <span className={`badge ${cls}`}>{label}</span>;
 }
