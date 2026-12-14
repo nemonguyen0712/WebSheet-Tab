@@ -11,6 +11,7 @@ import {
 } from "@/lib/requests";
 import { createAdminClient } from "@/lib/supabase/server";
 import { getViewer } from "@/lib/viewer";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export const metadata: Metadata = { title: "Yêu cầu bài" };
 
@@ -27,15 +28,43 @@ async function sendRequest(formData: FormData) {
   const left = await requestsLeft(viewer.id);
   if (left === null) redirect("/yeu-cau?gui=loi");
   if (left <= 0) redirect("/yeu-cau?gui=het");
-  const { error } = await createAdminClient()
+  const db = createAdminClient();
+  const likeExact = (t: string) => t.replace(/[\\%_]/g, (c) => "\\" + c);
+  // The same song still waiting: don't spend another request on it (a double tap, or sent twice).
+  const { data: same } = await db
     .from("song_requests")
-    .insert({ user_id: viewer.id, title, detail, section: section === "solo" || section === "melody" ? section : "" });
-  redirect(error ? "/yeu-cau?gui=loi" : "/yeu-cau?gui=ok");
+    .select("id")
+    .eq("user_id", viewer.id)
+    .eq("status", "pending")
+    .ilike("title", likeExact(title))
+    .limit(1);
+  if (same?.length) redirect("/yeu-cau?gui=trung");
+  const { data: row, error } = await db
+    .from("song_requests")
+    .insert({ user_id: viewer.id, title, detail, section: section === "solo" || section === "melody" ? section : "" })
+    .select("id")
+    .single();
+  if (error || !row) redirect("/yeu-cau?gui=loi");
+  // Two taps that got past the check together: keep the first, drop the rest.
+  const { data: twins } = await db
+    .from("song_requests")
+    .select("id")
+    .eq("user_id", viewer.id)
+    .eq("status", "pending")
+    .ilike("title", likeExact(title))
+    .order("id", { ascending: true });
+  if (twins && twins.length > 1) {
+    const extra = twins.slice(1).map((t) => t.id);
+    await db.from("song_requests").delete().in("id", extra);
+    if (extra.includes(row.id)) redirect("/yeu-cau?gui=trung");
+  }
+  redirect("/yeu-cau?gui=ok");
 }
 
 const MESSAGES: Record<string, string> = {
   ok: "Đã gửi yêu cầu. Bài có trên web thì trạng thái bên dưới đổi thành “Đã có bài”.",
   het: "Bạn đã dùng hết lượt yêu cầu tháng này.",
+  trung: "Bài này bạn đã gửi rồi và đang chờ mình soạn, không bị trừ thêm lượt.",
   ngan: "Nhập tên bài bạn muốn nhé.",
   loi: "Chưa gửi được, bạn thử lại sau ít phút hoặc nhắn Zalo cho mình.",
 };
@@ -124,13 +153,7 @@ export default async function RequestPage({ searchParams }: { searchParams: Prom
                   <span className="text-sm text-muted">Ghi chú (link bản muốn chơi, đoạn cần tab…), không bắt buộc</span>
                   <textarea name="detail" maxLength={500} rows={3} disabled={!left} className={`${input} mt-1 py-2`} />
                 </label>
-                <button
-                  type="submit"
-                  disabled={!left}
-                  className="btn btn-primary"
-                >
-                  Gửi yêu cầu
-                </button>
+                <SubmitButton disabled={!left}>Gửi yêu cầu</SubmitButton>
               </form>
             </>
           )}

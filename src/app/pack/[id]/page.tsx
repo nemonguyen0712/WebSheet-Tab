@@ -7,6 +7,7 @@ import { forSale, formatSize, getPack, packFiles, type PackFile } from "@/lib/pa
 import { getPaymentPause } from "@/lib/payment-pause";
 import { formatVnd } from "@/lib/plans";
 import { getViewer } from "@/lib/viewer";
+import { SubmitButton } from "@/components/SubmitButton";
 import { buyPack } from "../actions";
 import { PackCover } from "../PackCover";
 
@@ -79,7 +80,9 @@ export default async function PackPage({
                 />
               </label>
               {loi && ERRORS[loi] && <p className="alert alert-error">{ERRORS[loi]}</p>}
-              <button className="btn btn-primary w-full">Tạo mã thanh toán</button>
+              <SubmitButton pendingLabel="Đang tạo mã…" className="btn btn-primary w-full">
+                Tạo mã thanh toán
+              </SubmitButton>
               <p className="text-xs text-muted">
                 Số điện thoại nằm trong nội dung chuyển khoản để mình đối chiếu, và để liên hệ khi cần. Không cần đăng nhập.
               </p>

@@ -5,6 +5,7 @@ import { getPendingOrder, paymentProvider, startCheckout } from "@/lib/payments"
 import { PLANS, formatDate, formatDateTime, formatVnd, getPlan } from "@/lib/plans";
 import { getViewer } from "@/lib/viewer";
 import { PauseNotice } from "@/components/PauseNotice";
+import { SubmitButton } from "@/components/SubmitButton";
 import { getPaymentPause } from "@/lib/payment-pause";
 
 export const metadata: Metadata = { title: "Đăng ký" };
@@ -88,9 +89,9 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
           <li>✓ Không tự gia hạn — hết hạn thì mua tiếp khi cần</li>
         </ul>
         {pause && <PauseNotice message={pause.message} className="mt-6 text-left" />}
-        <button
-          type="submit"
+        <SubmitButton
           disabled={Boolean(pause)}
+          pendingLabel="Đang mở đơn…"
           className="btn btn-lg btn-primary mt-6 w-full"
         >
           {pause
@@ -102,7 +103,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
                 : viewer.active
                   ? "Gia hạn bằng VietQR"
                   : "Thanh toán bằng VietQR"}
-        </button>
+        </SubmitButton>
         <p className="mt-3 text-xs text-muted">
           {paymentProvider() === "manual"
             ? "Quét mã bằng app ngân hàng bất kỳ, gói được kích hoạt sau khi mình kiểm tra tiền về."
